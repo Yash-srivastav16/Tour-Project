@@ -28,13 +28,16 @@
 
         </div>
     </header>
-    <!-- HTML Updated -->
+    <!-- Search Form -->
     <div class="search-form">
         <div id="close-search" class="fas fa-times"></div>
-        <form action="">
-            <input type="search" name="" placeholder="Search here..." id="search-box">
-            <label for="search-box" class="fas fa-search"></label>
-        </form>
+        <div class="search-wrapper">
+            <form action="" onsubmit="return false;">
+                <input type="search" placeholder="Search destinations, adventures..." id="search-box" autocomplete="off">
+                <label for="search-box" class="fas fa-search"></label>
+            </form>
+            <ul class="search-suggestions" id="search-suggestions"></ul>
+        </div>
     </div>
 
 
