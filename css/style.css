@@ -11,6 +11,7 @@
   text-transform: capitalize;
   transition: 0.2s linear;
 }
+
 html {
   font-size: 62.5%;
   overflow-x: hidden;
@@ -40,7 +41,7 @@ html {
   from {
     transform: translateY(0);
   }
-  
+
   to {
     transform: translateY(-8px);
   }
@@ -54,6 +55,7 @@ html {
 section {
   padding: 5rem 9%;
 }
+
 .btn {
   margin-top: 1rem;
   display: inline-block;
@@ -65,16 +67,19 @@ section {
   padding: 1rem 3rem;
   border-radius: 40px;
 }
+
 .btn:hover {
   background: black;
   color: white;
 }
+
 .heading {
   text-align: center;
   margin-bottom: 2.5rem;
   font-size: 4rem;
   color: #10221b;
 }
+
 .header {
   position: fixed;
   top: 0;
@@ -85,16 +90,19 @@ section {
   display: flex;
   align-items: center;
 }
+
 .header.active {
   background: #fff;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
 }
+
 .header .logo {
   margin-right: auto;
   font-size: 2.5rem;
   color: black;
   font-weight: bolder;
 }
+
 .wrapper1 {
   margin-left: auto;
   margin-right: auto;
@@ -148,6 +156,7 @@ section {
 .msg textarea {
   height: 189px;
 }
+
 .msg .btn1 {
   margin-top: 1rem;
   display: inline-block;
@@ -159,6 +168,7 @@ section {
   border-radius: 40px;
   background: none;
 }
+
 .btn1 button[type="submit"] {
   background-color: transparent;
   font-size: 15px;
@@ -195,6 +205,7 @@ i {
   color: black;
   display: none;
 }
+
 .header .icons a,
 .header .icons div {
   font-size: 2.5rem;
@@ -207,23 +218,21 @@ i {
 .header.icons div:hover {
   color: green;
 }
+
 .header #menu-btn {
   display: none;
 }
-/* Search Form Styles */
-/* -------CSS updated------- */
 
+/* ===== Search Modal ===== */
 .search-form {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
   display: flex;
   justify-content: center;
-  align-items: center;
-  z-index: 1000;
+  align-items: flex-start;
+  padding-top: 90px;
+  z-index: 9999;
   visibility: hidden;
   opacity: 0;
   transition: visibility 0.3s, opacity 0.3s;
@@ -234,85 +243,144 @@ i {
   opacity: 1;
 }
 
-.search-form form {
-  width: 80%;
-  max-width: 500px;
-  background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  display: flex;
-  align-items: center;
-}
-.search-form input[type="search"] {
-  width: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  outline: none;
-  margin-right: 10px;
-  color: #0056b3;
-}
-
-.search-form label {
-  color: #007BFF;
-  font-size: 20px;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-
-.search-form label:hover {
-  color: #0056b3;
-}
-
 .search-form #close-search {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 30px;
+  top: 18px;
+  right: 24px;
+  font-size: 2.6rem;
   color: #fff;
   cursor: pointer;
   transition: color 0.3s;
+  z-index: 10000;
 }
 
 .search-form #close-search:hover {
   color: #ff6347;
 }
 
+.search-form .search-wrapper {
+  position: relative;
+  width: 90%;
+  max-width: 560px;
+}
 
-form {
-  width: 90vw;
-  margin: 0 2rem;
-  padding-bottom: 2rem;
-  border-bottom: 0.2rem solid white;
+.search-form form {
+  width: 100%;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   display: flex;
   align-items: center;
+  gap: 10px;
+  border-bottom: none;
+  margin: 0;
 }
-form input {
-  width: 100%;
+
+.search-form input[type="search"] {
+  flex: 1;
+  font-size: 1.6rem;
+  color: #222;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-transform: none;
+  padding: 0;
+}
+
+.search-form input[type="search"]::placeholder {
+  color: #999;
+  font-size: 1.5rem;
+}
+
+.search-form label {
   font-size: 2rem;
-  color: white;
+  color: #219150;
+  cursor: pointer;
+  transition: color 0.3s;
+  flex-shrink: 0;
+}
+
+.search-form label:hover {
+  color: #0056b3;
+}
+
+/* Recommendations dropdown */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  display: none;
+  z-index: 10001;
+}
+
+.search-suggestions.show {
+  display: block;
+}
+
+.search-suggestions .suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  font-size: 1.5rem;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-transform: capitalize;
+}
+
+.search-suggestions .suggestion-item:hover {
+  background: #f0faf4;
+  color: #219150;
+}
+
+.search-suggestions .suggestion-item i {
+  font-size: 1.4rem;
+  color: #219150;
+  width: 20px;
+  text-align: center;
+}
+
+.search-suggestions .no-result {
+  padding: 14px 18px;
+  font-size: 1.4rem;
+  color: #999;
+  text-align: center;
+}
+
+/* Contact section form — scoped separately so generic form rules don't break search */
+.contact-form form {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+  gap: 0;
+}
+
+.contact-form form input,
+.contact-form form textarea {
   text-transform: none;
   background: none;
-  padding-right: 2rem;
+  font-size: 1.5rem;
+  color: #333;
 }
 
-form input::placeholder {
-  color: #aaa;
-}
-
-form label {
-  font-size: 3rem;
-  cursor: pointer;
-  color: white;
-}
-form label:hover {
-  color: green;
-}
 .home {
   padding: 0;
 }
+
 .home .box {
   min-height: 100vh;
   display: flex;
@@ -326,22 +394,26 @@ form label:hover {
 .home .content {
   width: 50rem;
 }
+
 .home .content span {
   font-size: 4rem;
   color: black;
 }
+
 .home .content h3 {
   font-size: 6rem;
   color: green;
   padding-top: 0.5rem;
   text-transform: uppercase;
 }
+
 .home .content p {
   line-height: 2;
   color: black;
   font-size: 1.5rem;
   padding: 1rem 0;
 }
+
 .category .box-container {
   display: -ms-grid;
   display: grid;
@@ -354,6 +426,7 @@ form label:hover {
   text-align: center;
   padding: 1rem;
 }
+
 .category .box-container .box img {
   height: 20rem;
   width: 20rem;
@@ -361,12 +434,14 @@ form label:hover {
   margin-bottom: 1rem;
   box-shadow: 1px 2px 6px 3px grey;
 }
+
 .category .box-container .box h3 {
   font-size: 2rem;
   background: linear-gradient(to right, #2545fc,
-  #0de3eb, #100a2e, #eedd44);
+      #0de3eb, #100a2e, #eedd44);
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .category .box-container .box p {
@@ -375,6 +450,7 @@ form label:hover {
   padding: 1rem 0;
   line-height: 2;
 }
+
 .packages {
   background: #eee;
 }
@@ -400,7 +476,7 @@ form label:hover {
   background: #10221b;
 }
 
-.packages .box-container .box:hover .content > * {
+.packages .box-container .box:hover .content>* {
   color: #fff;
 }
 
@@ -451,13 +527,11 @@ form label:hover {
 }
 
 .footer {
-  background: -webkit-gradient(
-      linear,
+  background: -webkit-gradient(linear,
       left top,
       left bottom,
       from(rgba(0, 0, 0, 0.5)),
-      to(rgba(0, 0, 0, 0.5))
-    ),
+      to(rgba(0, 0, 0, 0.5))),
     url(../images/footer-bg.jpg) no-repeat;
   background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
     url(../images/footer.jpg) no-repeat;
@@ -517,6 +591,7 @@ form label:hover {
   .header {
     padding: 2rem;
   }
+
   section {
     padding: 3rem 2rem;
   }
@@ -526,25 +601,31 @@ form label:hover {
   html {
     font-size: 55%;
   }
+
   .home .box {
     padding: 2rem;
     justify-content: center;
     background-position: right !important;
   }
+
   .home .box .conent {
     text-align: center;
   }
+
   .home .box .conent span {
     font-size: 3rem;
   }
+
   .home .box .conent h3 {
     font-size: 4rem;
   }
 }
+
 @media (max-width: 768px) {
   .header #menu-btn {
     display: inline-block;
   }
+
   .header .navbar {
     position: fixed;
     top: 0;
@@ -553,42 +634,52 @@ form label:hover {
     z-index: 10000;
     width: 35rem;
     height: 100%;
-   
+
     display: flex;
     flex-flow: column;
     align-items: center;
     justify-content: center;
   }
+
   .header .navbar.active {
     left: 0;
     box-shadow: 0 0 0 100vw rgba(0, 0, 0, 0.8);
   }
+
   .header .navbar a {
     margin: 1rem 0;
     font-size: 3rem;
   }
+
   .header .navbar #nav-close {
     display: block;
     position: absolute;
     top: 1rem;
     right: 2rem;
   }
+
   .contact-form {
     flex-direction: column;
   }
+
   .msg textarea {
     height: 80px;
   }
+
   .input-fields,
   .msg {
     width: 100%;
   }
-  .input, textarea {
+
+  .input,
+  textarea {
     width: 60vw !important;
   }
+
   .msg {
     margin-left: -20px;
   }
+
   form {
     flex-direction: column;
     width: 70vw;
@@ -599,20 +690,26 @@ form label:hover {
   html {
     font-size: 50%;
   }
+
   .heading {
     font-size: 3rem;
   }
+
   .header .navbar a {
     color: #222;
     font-size: 16px;
     font-weight: 500;
   }
-  .input, textarea {
+
+  .input,
+  textarea {
     width: 70vw !important;
   }
+
   form {
     width: 50vw;
   }
+
   .wrapper1 {
     padding: 10px;
   }

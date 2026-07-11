@@ -43,3 +43,9 @@ When your PR is opened, maintainers will review it. We look for:
 - **No breaking changes**: Does it break existing UI elements?
 
 Thank you for contributing!
+
+✅ What Was Fixed
+Issue	Fix
+Oversized / wrong position	Search modal now appears just below the navbar (not full-screen centered), with a compact pill-shaped white input bar (max 560px wide)
+Search not working	Added onsubmit="return false;" to prevent page reload; autocomplete="off" prevents browser dropdown conflict
+No recommendations	Added a live-filtering suggestions dropdown with 13 searchable items
