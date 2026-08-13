@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tour & Travel</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="css/style.css">
     <!-- Iconscout Link  -->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v2.1.6/css/unicons.css">
@@ -18,6 +19,7 @@
             <a href="#home">home</a>
             <a href="#category">Adventures</a>
             <a href="#packages">packages</a>
+            <a href="#destinations">destinations</a>
             <a href="#contact">contact</a>
         </nav>
         <div class="icons">
@@ -169,6 +171,14 @@
         </div>
     
     </section>
+    <section class="destinations" id="destinations">
+        <h1 class="heading">explore destinations</h1>
+        <p class="map-intro">Find every featured tour package on the map and select a marker for destination details.</p>
+        <div id="destination-map" role="region" aria-label="Interactive map of featured tour destinations"></div>
+        <noscript>
+            <p class="map-fallback">Enable JavaScript to explore Manali, Goa, Delhi, Jaipur, Kerala, and Darjeeling on the interactive map.</p>
+        </noscript>
+    </section>
     <section class="contact" id="contact">
     
     <div class="wrapper1">
@@ -232,6 +242,7 @@
         <button class="cta-top" id="ctaTop" aria-label="Scroll back to top">Top</button>
     </section>
     <!-- footer section ends -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

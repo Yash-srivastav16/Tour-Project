@@ -450,6 +450,56 @@ form label:hover {
   color: #219150;
 }
 
+.destinations {
+  background: #fff;
+}
+
+.destinations .map-intro {
+  max-width: 70rem;
+  margin: -1.5rem auto 2.5rem;
+  color: #666;
+  font-size: 1.6rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+#destination-map {
+  width: 100%;
+  height: 48rem;
+  min-height: 36rem;
+  overflow: hidden;
+  border: 0.2rem solid #10221b;
+  border-radius: 0.5rem;
+  background: #e8eee9;
+  -webkit-box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+#destination-map .leaflet-popup-content {
+  color: #10221b;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+#destination-map .leaflet-popup-content strong {
+  font-size: 1.6rem;
+}
+
+#destination-map .leaflet-popup-content a {
+  color: #219150;
+  font-weight: 600;
+}
+
+.map-fallback {
+  display: grid;
+  min-height: 36rem;
+  place-items: center;
+  padding: 2rem;
+  color: #10221b;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
 .footer {
   background: -webkit-gradient(
       linear,
@@ -542,6 +592,10 @@ form label:hover {
   }
 }
 @media (max-width: 768px) {
+  #destination-map {
+    height: 40rem;
+    min-height: 32rem;
+  }
   .header #menu-btn {
     display: inline-block;
   }
