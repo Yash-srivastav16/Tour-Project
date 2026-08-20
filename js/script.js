@@ -6,6 +6,23 @@ document.querySelector('#nav-close').onclick = () =>{
     navbar.classList.remove('active');
 }
 
+const themeToggle = document.getElementById('theme-toggle');
+const applyTheme = (isDarkMode) => {
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    if (themeToggle) {
+        themeToggle.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        themeToggle.setAttribute('aria-label', isDarkMode ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+};
+
+const storedTheme = localStorage.getItem('theme');
+const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(storedTheme ? storedTheme === 'dark' : prefersDarkMode);
+
+themeToggle?.addEventListener('click', () => {
+    applyTheme(!document.body.classList.contains('dark-mode'));
+});
 
 //----------- Toggle Search Form Updated----------------//
 const searchBtn = document.getElementById('search-btn');
